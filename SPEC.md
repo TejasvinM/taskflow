@@ -59,7 +59,7 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 ## Milestones (do in order; tick when done)
 
 - [x] **M1 – Scaffold:** monorepo, workspaces, TS configs, ESLint/Prettier, Tailwind, concurrently `dev` script, `.env.example` files, health route, git init + `.gitignore`.
-- [ ] **M2 – Backend auth:** User model, register/login/logout/me, JWT cookie, auth middleware, validation, error handler, tests.
+- [x] **M2 – Backend auth:** User model, register/login/logout/me, JWT cookie, auth middleware, validation, error handler, tests.
 - [ ] **M3 – Backend tasks:** Task model, CRUD, filters/search/sort/pagination, reorder, stats, ownership checks, tests (including "user A cannot access user B's task").
 - [ ] **M4 – Frontend foundation:** router, layout, auth context, protected routes, axios + TanStack Query setup, UI component kit, dark mode, login/register pages.
 - [ ] **M5 – Frontend tasks:** task modal, List page with filters/search/sort/pagination, Board page with drag-and-drop, Dashboard with stats.
