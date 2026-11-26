@@ -1,9 +1,13 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import mongoose from 'mongoose';
+import { env } from './env';
 
 type Stoppable = { stop: () => Promise<unknown> };
 let embedded: Stoppable | undefined;
+
+const EMBEDDED_PORT = 27018;
+const EMBEDDED_URI = `mongodb://127.0.0.1:${EMBEDDED_PORT}/taskflow`;
 
 export async function connectDB(uri: string): Promise<void> {
   mongoose.set('strictQuery', true);
@@ -12,19 +16,44 @@ export async function connectDB(uri: string): Promise<void> {
 }
 
 /**
- * Development-only fallback: when no MongoDB is reachable, start an embedded
- * mongod (via mongodb-memory-server, a dev dependency) that persists its data
- * in server/.mongo-data so `npm run dev` works without installing MongoDB.
+ * Development-only fallback: starts an embedded mongod (via mongodb-memory-server, a dev
+ * dependency) that persists its data in server/.mongo-data, so `npm run dev` works without
+ * installing MongoDB.
  */
-export async function connectEmbeddedDB(): Promise<void> {
+async function startEmbeddedDB(): Promise<void> {
   const { MongoMemoryServer } = await import('mongodb-memory-server');
   const dbPath = path.resolve(__dirname, '../../.mongo-data');
   fs.mkdirSync(dbPath, { recursive: true });
   const server = await MongoMemoryServer.create({
-    instance: { dbPath, storageEngine: 'wiredTiger', port: 27018 },
+    instance: { dbPath, storageEngine: 'wiredTiger', port: EMBEDDED_PORT },
   });
   embedded = server;
   await connectDB(server.getUri('taskflow'));
+}
+
+/**
+ * Connects to `MONGO_URI`. In development only, if that is unreachable it reuses an embedded
+ * instance that is already running (e.g. started by `npm run dev`) or starts a new one.
+ */
+export async function connectWithFallback(): Promise<void> {
+  try {
+    await connectDB(env.MONGO_URI);
+    return;
+  } catch (err) {
+    console.error(`Could not connect to MongoDB at ${env.MONGO_URI}: ${(err as Error).message}`);
+    if (env.NODE_ENV !== 'development') throw err;
+  }
+
+  try {
+    await connectDB(EMBEDDED_URI);
+    console.warn('Using the embedded development MongoDB that is already running.');
+    return;
+  } catch {
+    // none running: start one below
+  }
+
+  console.warn('Starting an embedded MongoDB for development (data in server/.mongo-data)...');
+  await startEmbeddedDB();
 }
 
 export async function disconnectDB(): Promise<void> {

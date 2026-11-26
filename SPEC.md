@@ -69,7 +69,7 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 - [x] **M4 – Frontend foundation:** router, layout, auth context, protected routes, axios + TanStack Query setup, UI component kit, dark mode, login/register pages.
 - [x] **M5 – Frontend tasks:** task modal, List page with filters/search/sort/pagination, Board page with drag-and-drop, Dashboard with stats.
 - [x] **M6 – Polish:** empty/loading/error states, toasts, responsive check, accessibility pass, `N` shortcut, Settings page, 404.
-- [ ] **M7 – Finish:** seed script (`npm run seed`: demo user `demo@taskflow.dev` / `demo1234` + ~15 sample tasks), README, DECISIONS.md, final lint + test + build all green.
+- [x] **M7 – Finish:** seed script (`npm run seed`: demo user `demo@taskflow.dev` / `demo1234` + ~15 sample tasks), README, DECISIONS.md, final lint + test + build all green.
 
 ## Out of scope (do not build)
 
