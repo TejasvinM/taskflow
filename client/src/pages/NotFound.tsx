@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Compass } from 'lucide-react';
 import { Logo } from '@/components/layout/Logo';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 export default function NotFoundPage() {
+  useDocumentTitle('Page not found');
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
       <Logo className="mb-10 text-slate-900 dark:text-white" />

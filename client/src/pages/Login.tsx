@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { getErrorMessage } from '@/api/client';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 const schema = z.object({
   email: z.string().trim().min(1, 'Email is required').email('Enter a valid email'),
@@ -16,6 +17,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export default function LoginPage() {
+  useDocumentTitle('Sign in');
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

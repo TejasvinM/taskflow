@@ -61,3 +61,13 @@ A log of decisions made while building TaskFlow where the spec left room for jud
 - **Toasts for drag-and-drop** use a fixed toast id, so rapid moves update one toast instead of stacking.
 - **Dashboard** "Due soon" = unfinished tasks due in the next 7 days (soonest first, max 5); "Recently completed" = last 5 by `completedAt`. The progress bar is `done / total`.
 - **Checkbox "mark done"** toggles between `done` and `todo` (un-checking a done task reopens it as To do).
+
+## Polish (M6)
+
+- **`N` shortcut** is ignored while typing in an input/textarea/select/contenteditable, when a modifier key is held, on key repeat, and while any dialog is open. The New task button advertises it via `aria-keyshortcuts` and a tooltip, and the sidebar shows a hint.
+- **Modal focus**: if a field inside the dialog `autoFocus`es (the task title), the Modal keeps that focus instead of moving it to the first focusable element (the Close button). The element to restore focus to is captured at render time, before children can steal focus.
+- **Settings**: name is editable; email is shown read-only (changing it isn't in scope). Theme is a radio group (Light / Dark / System) that applies instantly, saves to the account, and rolls back with an error toast if saving fails. Logout is also available here.
+- **ErrorBoundary** wraps the whole app so a render error shows a "Something went wrong / Reload" screen instead of a blank page.
+- **Per-page `document.title`** (e.g. "Board · TaskFlow") via `useDocumentTitle`.
+- **Reduced motion**: `index.css` shortens animations/transitions under `prefers-reduced-motion: reduce`.
+- **Responsive**: bottom tab bar below `md`; filter selects in a 2-column grid on phones; Board columns scroll horizontally with snap (85vw wide on phones) and share the width from `lg` up; dialogs become bottom sheets on small screens; toasts sit above the mobile tab bar. Layout was checked against a 375px width by reviewing the breakpoints. No visual/browser test tooling was added.

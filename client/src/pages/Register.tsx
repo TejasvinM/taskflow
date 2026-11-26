@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
 import { getErrorMessage } from '@/api/client';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 const schema = z
   .object({
@@ -26,6 +27,7 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 export default function RegisterPage() {
+  useDocumentTitle('Create account');
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
 

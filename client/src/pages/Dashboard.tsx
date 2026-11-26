@@ -21,6 +21,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useTaskModal } from '@/hooks/useTaskModal';
 import { timeAgo } from '@/lib/dates';
 import type { TaskFilters } from '@/types';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 const DUE_SOON: TaskFilters = {
   status: 'todo,in_progress',
@@ -32,6 +33,7 @@ const DUE_SOON: TaskFilters = {
 const RECENTLY_DONE: TaskFilters = { status: 'done', sort: 'completedAt', order: 'desc', limit: 5 };
 
 export default function DashboardPage() {
+  useDocumentTitle('Dashboard');
   const { user } = useAuth();
   const { openCreate, openEdit } = useTaskModal();
   const stats = useTaskStatsQuery();

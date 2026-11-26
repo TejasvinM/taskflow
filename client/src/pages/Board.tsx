@@ -36,11 +36,13 @@ import {
 } from '@/lib/board';
 import { STATUS_LABELS } from '@/lib/utils';
 import { TASK_STATUSES, type Task, type TaskFilters } from '@/types';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 /** The board shows every task, ordered within each column. */
 const BOARD_FILTERS: TaskFilters = { sort: 'order', order: 'asc', limit: 500 };
 
 export default function BoardPage() {
+  useDocumentTitle('Board');
   const query = useTasksQuery(BOARD_FILTERS);
   const reorder = useReorderTasksMutation();
   const { openCreate, openEdit } = useTaskModal();

@@ -40,16 +40,25 @@ export function Modal({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
+  // Remember what had focus *before* the dialog rendered (children may autoFocus on mount).
+  const openerRef = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
+  if (open && !wasOpen.current) openerRef.current = document.activeElement as HTMLElement | null;
+  wasOpen.current = open;
+
   useEffect(() => {
     if (!open) return;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused = openerRef.current;
     const panel = panelRef.current;
     const token = Symbol('modal');
     modalStack.push(token);
 
-    const focusTarget =
-      initialFocusRef?.current ?? panel?.querySelector<HTMLElement>(FOCUSABLE) ?? panel;
-    focusTarget?.focus();
+    // Respect an autoFocus'd field inside the dialog; otherwise focus the preferred element.
+    if (!panel?.contains(document.activeElement)) {
+      const focusTarget =
+        initialFocusRef?.current ?? panel?.querySelector<HTMLElement>(FOCUSABLE) ?? panel;
+      focusTarget?.focus();
+    }
 
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';

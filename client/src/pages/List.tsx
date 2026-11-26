@@ -19,8 +19,10 @@ import {
   toApiFilters,
   type ListFilterValues,
 } from '@/lib/listFilters';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 export default function ListPage() {
+  useDocumentTitle('List');
   const [params, setParams] = useSearchParams();
   const values = readListFilters(params);
   const active = hasActiveFilters(values);

@@ -34,7 +34,7 @@ export function Pagination({ page, totalPages, total, limit, onPageChange }: Pag
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">Previous</span>
         </Button>
-        <span className="text-slate-600 dark:text-slate-300" aria-current="page">
+        <span className="text-slate-600 dark:text-slate-300" aria-live="polite">
           Page {page} of {totalPages}
         </span>
         <Button

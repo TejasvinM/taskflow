@@ -7,6 +7,12 @@ import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { TaskModalProvider } from '@/context/TaskModalProvider';
 import { NewTaskButton } from '@/components/tasks/NewTaskButton';
+import { useNewTaskShortcut } from '@/hooks/useNewTaskShortcut';
+
+function KeyboardShortcuts() {
+  useNewTaskShortcut();
+  return null;
+}
 
 export function AppLayout() {
   const { user } = useAuth();
@@ -20,6 +26,7 @@ export function AppLayout() {
 
   return (
     <TaskModalProvider>
+      <KeyboardShortcuts />
       <div className="min-h-screen">
         <a
           href="#main"
