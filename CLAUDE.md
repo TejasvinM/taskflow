@@ -4,6 +4,7 @@ You are building **TaskFlow**, a full-stack task manager, end to end and autonom
 The full feature spec is in `SPEC.md`. Read it before writing code. Follow the milestones in order.
 
 ## How to work
+
 - Work autonomously. Do not stop to ask questions unless you are truly blocked (for example, a missing secret). Make a sensible decision, note it in `DECISIONS.md`, and keep going.
 - Follow the milestones in `SPEC.md` in order. After each milestone:
   1. Run lint and tests, and fix every failure.
@@ -14,6 +15,7 @@ The full feature spec is in `SPEC.md`. Read it before writing code. Follow the m
 - When everything is done, write `README.md` (setup, env vars, scripts, features, screenshots placeholder, tech stack) and do a final full test run.
 
 ## Tech stack (fixed)
+
 - **Monorepo** with npm workspaces: `/client` and `/server`, with root `package.json` scripts.
 - **Frontend:** React 18 + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, React Hook Form + Zod, @dnd-kit (Kanban), lucide-react icons, react-hot-toast.
 - **Backend:** Node 20 + Express + TypeScript, Mongoose (MongoDB), Zod validation, bcryptjs, jsonwebtoken, cookie-parser, helmet, cors, express-rate-limit, morgan.
@@ -22,6 +24,7 @@ The full feature spec is in `SPEC.md`. Read it before writing code. Follow the m
 - **Lint/format:** ESLint + Prettier.
 
 ## Commands (create these in root package.json)
+
 - `npm install`: installs all workspaces
 - `npm run dev`: runs client (port 5173) and server (port 5000) together with `concurrently`
 - `npm run build`: builds both
@@ -29,6 +32,7 @@ The full feature spec is in `SPEC.md`. Read it before writing code. Follow the m
 - `npm run lint`: lints both
 
 ## Project structure
+
 ```
 /server/src
   config/        env loading (validated with Zod), db connection
@@ -49,6 +53,7 @@ The full feature spec is in `SPEC.md`. Read it before writing code. Follow the m
 ```
 
 ## Coding rules
+
 - TypeScript strict mode everywhere. No `any` unless unavoidable.
 - All request bodies and params are validated with Zod. Use one central error handler and consistent JSON errors: `{ "error": { "message", "details?" } }`.
 - Users can only ever see or modify **their own** tasks (always filter by `userId`).
@@ -58,11 +63,13 @@ The full feature spec is in `SPEC.md`. Read it before writing code. Follow the m
 - Show loading, empty, and error states on every data view. Use optimistic updates for status changes and drag-and-drop.
 
 ## Environment
+
 - `server/.env.example`: `PORT=5000`, `MONGO_URI=mongodb://127.0.0.1:27017/taskflow`, `JWT_SECRET=change-me`, `CLIENT_URL=http://localhost:5173`, `NODE_ENV=development`
 - `client/.env.example`: `VITE_API_URL=http://localhost:5000/api`
 - If MongoDB isn't reachable locally, tests must still pass (they use mongodb-memory-server). Note in the README how to use MongoDB Atlas instead.
 
 ## Definition of done
+
 - Every milestone checklist in `SPEC.md` is ticked.
 - `npm run lint`, `npm test` and `npm run build` all pass with zero errors.
 - The app runs with `npm run dev`, and a new user can register, log in, and fully manage tasks.

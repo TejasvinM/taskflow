@@ -23,3 +23,18 @@ A log of decisions made while building TaskFlow where the spec left room for jud
 - **Passwords**: 8–128 chars, bcrypt with 10 rounds. Emails are trimmed and lower-cased by Zod before hitting the DB.
 - **Rate limit**: auth `register`/`login` are limited to 50 requests per 15 minutes per IP (skipped when `NODE_ENV=test`).
 - **Validation middleware** stores the parsed (coerced) data on `res.locals[source]` and replaces `req.body`. Express 4's `req.query` is a getter, so query parsing is read from `res.locals.query`.
+
+## Tasks API (M3)
+
+- **Due dates are calendar dates** stored as UTC midnight (the client sends `YYYY-MM-DD`). Date-based filters (`due=overdue|today|week`) and stats take an optional `tz` query param (the browser's `getTimezoneOffset()`), so "today" is the user's local day, not the server's. The client always sends it and renders due dates in UTC so the date never shifts.
+- **`due=overdue` excludes done tasks** (a finished task isn't overdue). `today`/`week` include them; the client filters by status where needed. `week` = today plus the next 6 days.
+- **`completedThisWeek`** counts tasks completed since Monday 00:00 in the user's local time.
+- **`status` and `priority` filters accept comma-separated values** (e.g. `status=todo,in_progress`), which the Dashboard's "Due soon" list uses.
+- **Extra sort key `completedAt`** (for "Recently completed") beyond the spec's list. Default sort directions: `dueDate` asc (no due date always last), `priority` high→low, `createdAt` newest first, `order` asc.
+- **Listing uses an aggregation** so priority sorts by rank (not alphabetically) and total count comes back in one round trip via `$facet`. Response: `{ tasks, pagination: { page, limit, total, totalPages } }`. `limit` max is 500 (the Board loads all of a user's tasks in one request).
+- **Search** is a case-insensitive, regex-escaped substring match on title/description. A text index would only match whole words, which feels wrong for a search box.
+- **Tags** are trimmed, lower-cased and de-duplicated. Extra endpoint **`GET /api/tasks/tags`** returns the user's distinct tags for the List filter dropdown.
+- **Ordering**: `order` values use gaps of 1000. New tasks (and tasks moved to another column via PATCH without an explicit order) go to the end of their column. `PATCH /tasks/reorder` validates that *every* id belongs to the user before writing anything (404 otherwise, nothing changes), then applies a `bulkWrite` filtered by `userId` and returns the updated tasks.
+- **Ownership**: every query filters by `userId`; another user's task returns **404** (not 403) so its existence isn't revealed. Update bodies are `.strict()`, so trying to set `userId` is a 400; on create, unknown fields like `userId` are stripped.
+- **`completedAt`** is maintained by a `pre('save')` hook (create/update) and explicitly in the reorder bulk write.
+- **Invalid ObjectIds** in `:id` return 400 with `details.id`. `DELETE` returns 204.

@@ -15,6 +15,7 @@ export async function createAuthedAgent(overrides: { name?: string; email?: stri
     password: 'password123',
   };
   const res = await agent.post('/api/auth/register').send(credentials);
-  if (res.status !== 201) throw new Error(`register failed: ${res.status} ${JSON.stringify(res.body)}`);
+  if (res.status !== 201)
+    throw new Error(`register failed: ${res.status} ${JSON.stringify(res.body)}`);
   return { agent, user: res.body.user as { id: string; name: string; email: string }, credentials };
 }

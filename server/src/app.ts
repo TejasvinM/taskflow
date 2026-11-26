@@ -7,6 +7,7 @@ import { env, isTest } from './config/env';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
 import authRoutes from './routes/auth.routes';
+import taskRoutes from './routes/task.routes';
 
 export function createApp() {
   const app = express();
@@ -23,6 +24,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/tasks', taskRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

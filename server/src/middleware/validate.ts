@@ -15,9 +15,7 @@ export const validate =
     if (!result.success) {
       const flat = result.error.flatten();
       const details =
-        Object.keys(flat.fieldErrors).length > 0
-          ? flat.fieldErrors
-          : { [source]: flat.formErrors };
+        Object.keys(flat.fieldErrors).length > 0 ? flat.fieldErrors : { [source]: flat.formErrors };
       return next(AppError.badRequest('Validation failed', details));
     }
     res.locals[source] = result.data;

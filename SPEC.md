@@ -5,9 +5,11 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 ## Data model
 
 **User**
+
 - name (string, required), email (unique, lowercase, required), password (bcrypt hash, never returned), createdAt, updatedAt
 
 **Task**
+
 - userId (ref User, indexed, required)
 - title (string, 1–120 chars, required)
 - description (string, max 2000, optional)
@@ -22,12 +24,14 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 ## API (prefix `/api`)
 
 **Auth**
+
 - `POST /auth/register` → creates user, sets cookie, returns user
 - `POST /auth/login` → sets cookie, returns user
 - `POST /auth/logout` → clears cookie
 - `GET /auth/me` → current user (401 if not logged in)
 
 **Tasks** (all require auth)
+
 - `GET /tasks`: query params `status`, `priority`, `tag`, `search` (title/description), `due` (`overdue` | `today` | `week`), `sort` (`dueDate` | `priority` | `createdAt` | `order`), `order` (`asc` | `desc`), `page`, `limit`
 - `POST /tasks`: create
 - `GET /tasks/:id`: get one
@@ -51,6 +55,7 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 - Keyboard shortcut: `N` opens the new-task modal.
 
 ## UX quality bar
+
 - Looks modern and polished: consistent spacing, rounded cards, subtle shadows, clear priority colours (low = slate, medium = amber, high = red).
 - Every async action shows loading feedback and a success/error toast.
 - Empty states with a short message and a "Create task" button.
@@ -60,11 +65,12 @@ A clean, fast task manager where users sign up, create tasks, and manage them in
 
 - [x] **M1 – Scaffold:** monorepo, workspaces, TS configs, ESLint/Prettier, Tailwind, concurrently `dev` script, `.env.example` files, health route, git init + `.gitignore`.
 - [x] **M2 – Backend auth:** User model, register/login/logout/me, JWT cookie, auth middleware, validation, error handler, tests.
-- [ ] **M3 – Backend tasks:** Task model, CRUD, filters/search/sort/pagination, reorder, stats, ownership checks, tests (including "user A cannot access user B's task").
+- [x] **M3 – Backend tasks:** Task model, CRUD, filters/search/sort/pagination, reorder, stats, ownership checks, tests (including "user A cannot access user B's task").
 - [ ] **M4 – Frontend foundation:** router, layout, auth context, protected routes, axios + TanStack Query setup, UI component kit, dark mode, login/register pages.
 - [ ] **M5 – Frontend tasks:** task modal, List page with filters/search/sort/pagination, Board page with drag-and-drop, Dashboard with stats.
 - [ ] **M6 – Polish:** empty/loading/error states, toasts, responsive check, accessibility pass, `N` shortcut, Settings page, 404.
 - [ ] **M7 – Finish:** seed script (`npm run seed`: demo user `demo@taskflow.dev` / `demo1234` + ~15 sample tasks), README, DECISIONS.md, final lint + test + build all green.
 
 ## Out of scope (do not build)
+
 Teams/sharing, real-time sockets, file attachments, email notifications, OAuth.
