@@ -1,4 +1,4 @@
-import { connectWithFallback, disconnectDB } from '../config/db';
+import { connectWithFallback, disconnectDB, maskMongoUri } from '../config/db';
 import { DEMO_USER, seedDemoData } from './seedData';
 
 async function run() {
@@ -9,7 +9,10 @@ async function run() {
 
 run()
   .catch((err) => {
-    console.error('Seed failed:', err);
+    console.error(
+      'Seed failed:',
+      maskMongoUri(err instanceof Error ? (err.stack ?? err.message) : String(err)),
+    );
     process.exitCode = 1;
   })
   .finally(() => disconnectDB());

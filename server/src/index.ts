@@ -1,12 +1,12 @@
 import { app } from './app';
 import { env } from './config/env';
-import { connectWithFallback, disconnectDB } from './config/db';
+import { connectWithFallback, disconnectDB, maskMongoUri } from './config/db';
 
 async function main() {
   try {
     await connectWithFallback();
   } catch (err) {
-    console.error('Database connection failed:', (err as Error).message);
+    console.error('Database connection failed:', maskMongoUri((err as Error).message));
     console.error(
       'Start MongoDB locally or set MONGO_URI in server/.env (e.g. a MongoDB Atlas URI).',
     );

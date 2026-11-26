@@ -8,6 +8,8 @@ const envSchema = z
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().positive().default(5000),
     MONGO_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/taskflow'),
+    /** DNS servers used to resolve `mongodb+srv://` SRV records (comma-separated IPs). */
+    DNS_SERVERS: z.string().default('8.8.8.8,1.1.1.1'),
     JWT_SECRET: z.string().min(1).default('change-me'),
     JWT_EXPIRES_IN: z.string().default('7d'),
     CLIENT_URL: z.string().url().default('http://localhost:5173'),

@@ -67,6 +67,9 @@ The API connects to `MONGO_URI` (default `mongodb://127.0.0.1:27017/taskflow`).
      ```
      MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/taskflow?retryWrites=true&w=majority
      ```
+  5. **`querySrv ECONNREFUSED _mongodb._tcp.cluster0…`?** Node couldn't resolve Atlas's SRV DNS record (common on Windows). For `mongodb+srv://` URIs the server resolves SRV records with the servers in `DNS_SERVERS` (default `8.8.8.8,1.1.1.1`). If your network blocks public DNS, set `DNS_SERVERS` to a resolver you can reach (e.g. your router's IP).
+
+The server never logs the full connection string: usernames and passwords are masked (`mongodb+srv://***:***@…`).
 
 Tests never need a database: they use `mongodb-memory-server`.
 
@@ -74,14 +77,15 @@ Tests never need a database: they use `mongodb-memory-server`.
 
 **`server/.env`**
 
-| Variable         | Default                              | Description                                                         |
-| ---------------- | ------------------------------------ | ------------------------------------------------------------------- |
-| `PORT`           | `5000`                               | API port                                                            |
-| `MONGO_URI`      | `mongodb://127.0.0.1:27017/taskflow` | MongoDB connection string (local or Atlas)                          |
-| `JWT_SECRET`     | `change-me`                          | Secret used to sign auth tokens. **Must be changed in production.** |
-| `CLIENT_URL`     | `http://localhost:5173`              | Allowed CORS origin (the frontend URL)                              |
-| `NODE_ENV`       | `development`                        | `development`, `test` or `production`                               |
-| `JWT_EXPIRES_IN` | `7d`                                 | _(optional)_ token lifetime                                         |
+| Variable         | Default                              | Description                                                                            |
+| ---------------- | ------------------------------------ | -------------------------------------------------------------------------------------- |
+| `PORT`           | `5000`                               | API port                                                                               |
+| `MONGO_URI`      | `mongodb://127.0.0.1:27017/taskflow` | MongoDB connection string (local or Atlas)                                             |
+| `JWT_SECRET`     | `change-me`                          | Secret used to sign auth tokens. **Must be changed in production.**                    |
+| `CLIENT_URL`     | `http://localhost:5173`              | Allowed CORS origin (the frontend URL)                                                 |
+| `NODE_ENV`       | `development`                        | `development`, `test` or `production`                                                  |
+| `JWT_EXPIRES_IN` | `7d`                                 | _(optional)_ token lifetime                                                            |
+| `DNS_SERVERS`    | `8.8.8.8,1.1.1.1`                    | _(optional)_ comma-separated DNS servers used to resolve `mongodb+srv://` (Atlas) URIs |
 
 All variables are validated with Zod at startup. In production the server refuses to start with the default `JWT_SECRET`.
 

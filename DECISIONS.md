@@ -77,3 +77,9 @@ A log of decisions made while building TaskFlow where the spec left room for jud
 - **Seed** (`npm run seed`) is idempotent: it deletes and recreates `demo@taskflow.dev` / `demo1234` with 15 tasks spread across columns, priorities, tags and due dates relative to today (including 2 overdue, some due this week, and done tasks completed at various times). The data logic is in `scripts/seedData.ts` and is covered by a test. Reseeding recreates the demo user, so an existing demo session is logged out (401 → login screen).
 - **`connectWithFallback()`** is shared by the server and the seed script: `MONGO_URI` first, then (development only) an embedded instance already running on `:27018`, then a newly started one. So `npm run seed` writes to the same database `npm run dev` uses, whether or not the server is running.
 - **Screenshots** in the README are placeholders (`docs/screenshots/`), as the spec asks.
+
+## Atlas connectivity (post-M7)
+
+- **`DNS_SERVERS`** (optional, default `8.8.8.8,1.1.1.1`): only for `mongodb+srv://` URIs, `dns.setServers()` is called before connecting so SRV lookups work where Node's default resolver fails on Windows (`querySrv ECONNREFUSED`). Plain `mongodb://` URIs, including the local and embedded fallbacks, are untouched. Invalid addresses fail with a clear `Invalid DNS_SERVERS` error.
+- SRV (remote) connections get a 10 s server-selection timeout instead of 3 s, which allows for DNS and TLS to a cloud cluster.
+- **Connection strings are never logged in full**: `maskMongoUri()` replaces credentials with `***:***` in the URI and in driver error messages (server startup and the seed script).
