@@ -38,3 +38,14 @@ A log of decisions made while building TaskFlow where the spec left room for jud
 - **Ownership**: every query filters by `userId`; another user's task returns **404** (not 403) so its existence isn't revealed. Update bodies are `.strict()`, so trying to set `userId` is a 400; on create, unknown fields like `userId` are stripped.
 - **`completedAt`** is maintained by a `pre('save')` hook (create/update) and explicitly in the reorder bulk write.
 - **Invalid ObjectIds** in `:id` return 400 with `details.id`. `DELETE` returns 204.
+
+## Frontend foundation (M4)
+
+- **Auth state lives in TanStack Query** (`['me']` query) and is exposed through `AuthContext`/`useAuth`. A 401 from `/auth/me` resolves to `null` (logged out) rather than an error. A global Query/Mutation cache `onError` clears the user on any 401, so an expired session sends the user back to `/login`.
+- **Theme**: `ThemeProvider` keeps a `light | dark | system` preference, toggles Tailwind's `dark` class on `<html>` and follows the OS setting when on `system`. The preference is cached in `localStorage` (a UI preference, not a token), and an inline script in `index.html` applies it before first paint to avoid a flash. It is also saved on the account (`PATCH /auth/me`) and re-applied after login.
+- **Context objects, hooks and components live in separate files** (`auth-context.ts`, `AuthProvider.tsx`, `hooks/useAuth.ts`) to satisfy `react-refresh/only-export-components` with zero lint warnings.
+- **Path alias `@/` → `client/src`**.
+- **Modal** is home-grown (portal, focus trap, Escape, scroll lock, focus restore) rather than adding a headless UI library. A small modal stack makes sure only the top-most dialog reacts to Escape, so the delete confirm can sit on top of the task modal.
+- **Top-bar search** submits to `/list?search=…`; the List page owns the debounced search and filtering.
+- **Mobile navigation** is a bottom tab bar (below `md`); the sidebar appears from `md` up.
+- **Login page shows the demo credentials** created by `npm run seed`.
