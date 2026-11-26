@@ -49,3 +49,15 @@ A log of decisions made while building TaskFlow where the spec left room for jud
 - **Top-bar search** submits to `/list?search=…`; the List page owns the debounced search and filtering.
 - **Mobile navigation** is a bottom tab bar (below `md`); the sidebar appears from `md` up.
 - **Login page shows the demo credentials** created by `npm run seed`.
+
+## Frontend tasks (M5)
+
+- **One app-wide task modal** (`TaskModalProvider` inside the protected layout) so the top bar, every page, the Board's per-column "+" buttons and (in M6) the `N` shortcut all open the same create/edit dialog. It remounts with a fresh key each time it opens, so the form always resets.
+- **Optimistic updates** (`api/tasks.ts`): status toggles, deletes and drag-and-drop reorders patch every cached task list straight away, roll back from a snapshot on error, and always re-sync (`invalidateQueries(['tasks'])`) when settled. Create/edit are not optimistic; they show a loading button and close on success.
+- **List page state lives in the URL** (`?status=&priority=&tag=&due=&search=&sort=field:order&page=`), so filters are shareable and survive reloads. Search is debounced by 300 ms with a timer in the change handler, and URL updates use functional `setSearchParams` so a late debounce never overwrites a newer filter change. Page size is 10.
+- **Sort UI** offers paired options (e.g. "Due date (soonest)") instead of separate field and direction selects.
+- **Board** loads all tasks once (`sort=order&limit=500`) and groups them by status on the client. During a drag it works on a local column copy for live cross-column movement. On drop, only columns whose arrangement changed are renumbered (1000, 2000, …), and only tasks whose status or order actually changed are sent to `/tasks/reorder`. Pure helpers live in `lib/board.ts` and are unit-tested.
+- **Board accessibility**: Pointer (6 px threshold), touch (200 ms press) and keyboard sensors. On a focused card, Space picks up/drops and Enter opens it. Custom screen-reader announcements use task titles and column names instead of ids.
+- **Toasts for drag-and-drop** use a fixed toast id, so rapid moves update one toast instead of stacking.
+- **Dashboard** "Due soon" = unfinished tasks due in the next 7 days (soonest first, max 5); "Recently completed" = last 5 by `completedAt`. The progress bar is `done / total`.
+- **Checkbox "mark done"** toggles between `done` and `todo` (un-checking a done task reopens it as To do).

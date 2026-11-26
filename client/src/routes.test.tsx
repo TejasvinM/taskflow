@@ -72,7 +72,7 @@ describe('login page', () => {
         password: 'password123',
       }),
     );
-    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Hi, Ada' })).toBeInTheDocument();
   });
 });
 
